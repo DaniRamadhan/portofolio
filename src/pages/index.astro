@@ -1,30 +1,96 @@
 ---
 import { Image } from "astro:assets";
 import Layout from "../layouts/Layout.astro";
+import profileImg from "../assets/profile.jpeg";
 import Timeline from "../components/Timeline.astro";
-import profile from "../assets/profile.jpeg";
 
-const name = "Muhammad Dani Ramadhan";
-const role = "Full-Stack Software Engineer";
-const description = "Portofolio Muhammad Dani Ramadhan, software engineer dengan pengalaman di perbankan, ritel, dan telekomunikasi serta pendiri Dico Society.";
+// =========================================================================
+// PALETTE - aksen semantik
+// =========================================================================
+const C = { blue: "#0163EA", emerald: "#10B981", amber: "#F59E0B", violet: "#7C3AED", rose: "#F43F5E", cyan: "#0EA5E9" };
 
-const skills = [
-  { title: "Frontend", items: ["TypeScript", "JavaScript", "Angular", "Vue", "React", "Vite"] },
-  { title: "Backend", items: ["Java", "Spring Boot", "REST API", "Apache Kafka"] },
-  { title: "Database", items: ["PostgreSQL", "MongoDB", "Oracle"] },
-  { title: "UI & styling", items: ["Angular Material", "Tailwind CSS", "Bootstrap 5"] },
-  { title: "Infrastruktur", items: ["Linux", "Git", "DigitalOcean", "Google Cloud"] },
+const TECH = {
+  Angular: "#DD0031",
+  "Angular (TypeScript)": "#DD0031",
+  "Angular Material": "#3F51B5",
+  TypeScript: "#3178C6",
+  JavaScript: "#CA8A04",
+  "Bootstrap 5": "#7952B3",
+  "Spring Boot": "#6DB33F",
+  Java: "#E76F00",
+  "REST API": "#0EA5E9",
+  PostgreSQL: "#336791",
+  "Apache Kafka": "#111827",
+  Vue: "#42B883",
+  Flutter: "#027DFD",
+  React: "#149ECA",
+  Vite: "#646CFF",
+  Tailwind: "#06B6D4",
+  MongoDB: "#47A248",
+  Oracle: "#C74634",
+  Linux: "#111827",
+  Git: "#F05032",
+  DigitalOcean: "#0080FF",
+  "Google Cloud": "#4285F4",
+  Cloud: "#0EA5E9",
+};
+const chip = (hex) => `background:${hex}12;color:${hex};border-color:${hex}33`;
+
+// =========================================================================
+// DATA
+// =========================================================================
+const profile = {
+  name: "Muhammad Dani Ramadhan",
+  role: "Full-Stack Software Engineer",
+  headline:
+    "Membangun produk digital yang andal dan berdampak - dari antarmuka hingga basis data.",
+  bio: "Saya percaya teknologi terbaik lahir dari rasa ingin tahu dan keinginan tulus untuk membuat hidup orang lain sedikit lebih mudah. Bagi saya, setiap baris kode adalah kesempatan untuk memecahkan masalah nyata - dan itulah yang membuat saya terus belajar, membangun, dan bertumbuh. Saya selalu digerakkan oleh satu hal: menciptakan sesuatu yang benar-benar berdampak.",
+};
+
+const stack = [
+  "Angular", "Vue", "React", "Vite", "TypeScript", "JavaScript", "Tailwind", "Bootstrap 5",
+  "Java", "Spring Boot", "Apache Kafka", "REST API",
+  "PostgreSQL", "MongoDB", "Oracle", "DigitalOcean", "Linux", "Git",
 ];
 
+const skills = [
+  { group: "Frontend", accent: C.blue, items: ["Angular (TypeScript)", "Vue", "React", "Vite"] },
+  { group: "UI & Styling", accent: C.violet, items: ["Angular Material", "Tailwind", "Bootstrap 5"] },
+  { group: "Backend", accent: C.emerald, items: ["Java", "Spring Boot", "REST API", "Apache Kafka"] },
+  { group: "Database", accent: C.rose, items: ["PostgreSQL", "MongoDB", "Oracle"] },
+  { group: "DevOps & Cloud", accent: C.cyan, items: ["DigitalOcean", "Linux", "Git", "Google Cloud"] },
+  { group: "Soft Skills", accent: C.amber, items: ["Problem Solving", "Leadership", "Teamwork", "Agile", "Adaptive", "Creativity", "Organization"] },
+];
+
+// Data pengalaman & proyek dipindah ke komponen <Timeline /> (self-contained).
+
+// Venture pribadi - produk yang dibangun sendiri sebagai founder
+const venture = {
+  company: "PT. Dico Solusi Digital",
+  project: "Dico Society",
+  role: "Founder & Full-Stack Engineer",
+  tagline: "Platform iuran digital untuk RT, RW & komunitas di Indonesia.",
+  description:
+    "Produk yang saya rancang dan bangun dari nol - menjalankan peran dari riset produk, desain, hingga pengembangan penuh. Mempermudah pengelolaan iuran komunitas agar lebih rapi dan transparan.",
+  features: [
+    "Pembayaran QRIS, Virtual Account & e-wallet",
+    "Musyawarah & voting digital",
+    "Approval pengeluaran berlapis",
+    "Laporan keuangan yang transparan",
+  ],
+  link: "https://dicosociety.com",
+};
+
 const education = [
-  { period: "2023 – sekarang", title: "S1 Teknik Informatika", place: "Universitas Al-Azhar Indonesia (Hybrid Class)" },
-  { period: "2017 – 2020", title: "Rekayasa Perangkat Lunak", place: "SMK Fatahillah Cileungsi, Jawa Barat" },
+  { period: "2023 - sekarang", title: "S1 Teknik Informatika", place: "Universitas Al-Azhar Indonesia (Hybrid Class)" },
+  { period: "2017 - 2020", title: "Rekayasa Perangkat Lunak", place: "SMK Fatahillah Cileungsi, Jawa Barat" },
 ];
 
 const certifications = [
   {
-    provider: "Dicoding Indonesia",
-    courses: [
+    group: "Dicoding Indonesia",
+    accent: C.emerald,
+    items: [
       "Start Programming With Kotlin",
       "Start Programming With Java",
       "Create Progressive Web Apps",
@@ -35,8 +101,9 @@ const certifications = [
     ],
   },
   {
-    provider: "Google Cloud Platform (Coursera)",
-    courses: [
+    group: "Google Cloud Platform (Coursera)",
+    accent: "#4285F4",
+    items: [
       "Google Cloud Fundamentals: Core Infrastructure",
       "Essential Cloud Infrastructure: Foundation",
       "Essential Cloud Infrastructure: Core Services",
@@ -46,380 +113,54 @@ const certifications = [
   },
 ];
 
-const email = "muhammaddanrhamadan@gmail.com";
-const socials = [
-  { label: "LinkedIn", href: "https://www.linkedin.com/in/muhammad-dani-ramadhan-645356203/" },
-  { label: "GitHub", href: "https://github.com/DaniRamadhan" },
-  { label: "GitLab", href: "https://gitlab.com/muhammaddanirhamadan" },
+const contact = {
+  email: "muhammaddanrhamadan@gmail.com",
+  github: "https://github.com/DaniRamadhan",
+  gitlab: "https://gitlab.com/muhammaddanirhamadan",
+  linkedin: "https://www.linkedin.com/in/muhammad-dani-ramadhan-645356203/",
+};
+
+const channels = [
+  { label: "Email", value: contact.email, href: `mailto:${contact.email}`, icon: "gmail", color: "#EA4335" },
+  { label: "LinkedIn", value: "in/muhammad-dani-ramadhan", href: contact.linkedin, icon: "linkedin", color: "#0A66C2" },
+  { label: "GitHub", value: "@DaniRamadhan", href: contact.github, icon: "github", color: "#FFFFFF" },
+  { label: "GitLab", value: "@muhammaddanirhamadan", href: contact.gitlab, icon: "gitlab", color: "#FC6D26" },
 ];
 ---
 
-<Layout title={`${name} | ${role}`} description={description}>
-  <div class="site-container">
-    <section id="about" class="intro" aria-labelledby="intro-title">
-      <div class="intro-copy">
-        <p class="intro-role">{role}</p>
-        <h1 id="intro-title">Muhammad Dani <span>Ramadhan</span></h1>
-        <p class="intro-summary">
-          Saya mengembangkan aplikasi web untuk perbankan, ritel, dan telekomunikasi. Saya juga membangun Dico Society, platform untuk membantu RT dan RW mengelola iuran warga.
-        </p>
-        <a class="intro-action" href="#experience">Lihat pengalaman <span aria-hidden="true">↓</span></a>
+<Layout title={`${profile.name} - ${profile.role}`} description={profile.headline}>
+  <div id="top" class="bento-page">
+    <div class="bento-wrap">
+      <div class="bento-intro">
+        <div><p class="bento-eyebrow">Portfolio &#183; 2026</p><h1>Building useful<br /><span>digital products.</span></h1></div>
+        <a class="bento-availability" href="#contact"><span></span> Terbuka untuk peluang baru</a>
       </div>
 
-      <figure class="intro-portrait">
-        <Image
-          src={profile}
-          alt={name}
-          width={640}
-          widths={[320, 480, 640, 800]}
-          sizes="(max-width: 640px) 230px, (max-width: 900px) 30vw, 310px"
-          loading="eager"
-          fetchpriority="high"
-        />
-        <figcaption>Berbasis di Indonesia</figcaption>
-      </figure>
-    </section>
+      <section class="bento-grid" aria-label="Ringkasan portfolio">
+        <article class="bento-card bento-profile">
+          <div class="bento-profile-copy"><p class="bento-kicker">Full-Stack Software Engineer &#183; Founder</p><h2>Muhammad Dani<br />Ramadhan</h2><p>{profile.headline}</p><div class="bento-actions"><a class="bento-button" href="#experience">Lihat pengalaman <span>&#8599;</span></a><a class="bento-text-link" href="#contact">Hubungi saya</a></div></div>
+          <div class="bento-profile-art" aria-hidden="true"><span>DR</span><i></i><b></b></div><span class="bento-card-index">01 / PROFILE</span>
+        </article>
+        <article class="bento-card bento-photo"><Image src={profileImg} alt="Muhammad Dani Ramadhan" width={520} height={650} class="bento-photo-image" /><div class="bento-photo-caption"><span>Based in Indonesia</span><span>Available worldwide &#8599;</span></div></article>
+        <article id="about" class="bento-card bento-about"><span class="bento-card-index">02 / ABOUT</span><div class="bento-icon">?</div><h2>Curious by nature.<br />Builder by choice.</h2><p>{profile.bio}</p></article>
+        <article id="venture" class="bento-card bento-venture">
+          <div class="bento-venture-head"><span class="bento-card-index">03 / FOUNDER PROJECT</span><span class="bento-pill">Founder &amp; Engineer</span></div>
+          <div class="bento-venture-main"><div><div class="bento-brand"><img src="/dico-whale.svg" alt="" width="42" height="42" /><span>Dico Society</span></div><p class="bento-venture-tagline">{venture.tagline}</p><p class="bento-venture-description">{venture.description}</p><a href={venture.link} target="_blank" rel="noopener noreferrer" class="bento-text-link">Kunjungi produk <span>&#8599;</span></a></div><ul class="bento-feature-list">{venture.features.map((feature) => <li><span>&#8599;</span>{feature}</li>)}</ul></div>
+          <img class="bento-whale" src="/dico-whale.svg" alt="" aria-hidden="true" />
+        </article>
+        <article class="bento-card bento-stat"><span class="bento-card-index">04 / EXPERIENCE</span><strong>5<span>+</span></strong><h2>Tahun membangun<br />produk digital</h2><p>Banking &#183; Retail &#183; Telecom</p></article>
+        <article id="skills" class="bento-card bento-skills"><div class="bento-section-heading"><div><span class="bento-card-index">05 / TOOLKIT</span><h2>Tools of the trade</h2></div><span class="bento-icon">?</span></div><div class="bento-skill-groups">{skills.slice(0, 6).map((group) => <div class="bento-skill-group"><span style={`--skill-accent:${group.accent}`}></span><div><h3>{group.group}</h3><p>{group.items.join(" \u00b7 ")}</p></div></div>)}</div></article>
+        <article class="bento-card bento-quote"><span class="bento-card-index">HOW I WORK</span><div class="bento-quote-mark">"</div><p>Teknologi terbaik adalah yang memecahkan masalah nyata dan terasa mudah digunakan.</p><span class="bento-quote-by">Dani's approach</span></article>
+        <article class="bento-card bento-stack"><span class="bento-card-index">EVERYDAY STACK</span><div class="bento-stack-orbit" aria-hidden="true"><span>JAVA</span><b>SPRING</b><i>TS</i><em>SQL</em></div><p>From interface to infrastructure.</p><div class="bento-stack-tags">{stack.slice(0, 9).map((item) => <span>{item}</span>)}</div></article>
+      </section>
 
-    <section id="venture" class="venture" aria-labelledby="venture-title">
-      <div class="venture-identity">
-        <img src="/dico-whale.svg" alt="" width="44" height="44" />
-        <h2 id="venture-title">Dico Society</h2>
-        <p>Founder &amp; Full-Stack Engineer</p>
-        <p>PT. Dico Solusi Digital · 2026–sekarang</p>
-      </div>
-      <div class="venture-copy">
-        <p>
-          Saya merancang dan membangun Dico Society dari nol, mulai dari riset, frontend, dan backend hingga integrasi pembayaran.
-          Warga bisa membayar iuran lewat QRIS, virtual account, atau e-wallet. Pengurus bisa mengadakan musyawarah dan voting, menyetujui pengeluaran, dan menerbitkan laporan keuangan.
-        </p>
-        <p class="venture-stack">Angular · Spring Boot · PostgreSQL</p>
-        <a class="portfolio-link" href="https://dicosociety.com" target="_blank" rel="noopener noreferrer">
-          Kunjungi Dico Society <span aria-hidden="true">↗</span>
-        </a>
-      </div>
-    </section>
-
-    <Timeline />
-
-    <section id="skills" class="portfolio-section details-section" aria-labelledby="skills-title">
-      <h2 class="portfolio-heading" id="skills-title">Keahlian</h2>
-      <dl class="skill-list">
-        {skills.map(({ title, items }) => (
-          <div>
-            <dt>{title}</dt>
-            <dd>{items.join(" · ")}</dd>
-          </div>
-        ))}
-      </dl>
-    </section>
-
-    <section id="education" class="portfolio-section details-section" aria-labelledby="education-title">
-      <h2 class="portfolio-heading" id="education-title">Pendidikan</h2>
-      <div>
-        <ul class="education-list">
-          {education.map(({ period, title, place }) => (
-            <li>
-              <p class="education-period">{period}</p>
-              <h3>{title}</h3>
-              <p>{place}</p>
-            </li>
-          ))}
-        </ul>
-        <details class="certifications">
-          <summary>Sertifikasi dan kursus</summary>
-          {certifications.map(({ provider, courses }) => (
-            <div class="certification-group">
-              <h3>{provider}</h3>
-              <ul>
-                {courses.map((course) => <li>{course}</li>)}
-              </ul>
-            </div>
-          ))}
-        </details>
-      </div>
-    </section>
-  </div>
-
-  <section id="contact" class="contact" aria-labelledby="contact-title">
-    <div class="site-container contact-inner">
-      <div>
-        <h2 class="portfolio-heading" id="contact-title">Kontak</h2>
-        <p>Terbuka untuk peluang kerja, kolaborasi produk, dan proyek freelance.</p>
-      </div>
-      <div class="contact-channels">
-        <a class="contact-email" href={`mailto:${email}`}>{email}</a>
-        <ul class="contact-socials">
-          {socials.map(({ label, href }) => (
-            <li>
-              <a href={href} target="_blank" rel="noopener noreferrer">{label} <span aria-hidden="true">↗</span></a>
-            </li>
-          ))}
-        </ul>
-      </div>
+      <section class="bento-lower-grid"><div class="bento-section-title"><p class="bento-eyebrow">Selected journey</p><h2>Experience &amp; projects</h2><p>Engineering work across enterprise systems and products.</p></div><div class="bento-timeline-wrap"><Timeline /></div></section>
+      <section id="education" class="bento-credentials">
+        <article class="bento-card bento-education"><span class="bento-card-index">CREDENTIALS / EDUCATION</span><h2>Learning never stops.</h2><ol>{education.map((edu) => <li><span>{edu.period}</span><strong>{edu.title}</strong><p>{edu.place}</p></li>)}</ol></article>
+        <article class="bento-card bento-certifications"><span class="bento-card-index">CERTIFICATIONS</span><h2>Knowledge in practice.</h2>{certifications.map((cert) => <div class="bento-cert-group"><h3 style={`color:${cert.accent}`}>{cert.group}</h3><p>{cert.items.join(" / ")}</p></div>)}</article>
+      </section>
+      <section id="contact" class="bento-contact"><div><p class="bento-eyebrow">Have a project in mind?</p><h2>Let's build something<br />that matters.</h2><p>Terbuka untuk peluang kerja, kolaborasi produk, maupun proyek freelance.</p></div><div class="bento-contact-links">{channels.map((channel) => <a href={channel.href} target={channel.href.startsWith("http") ? "_blank" : undefined} rel="noopener noreferrer"><span>{channel.label}</span><strong>{channel.value}</strong><i>&#8599;</i></a>)}</div></section>
     </div>
-  </section>
+  </div>
 </Layout>
 
-<style>
-  .intro {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 19.5rem);
-    align-items: center;
-    gap: clamp(2rem, 7vw, 7rem);
-    padding-block: clamp(3.5rem, 8vw, 7rem);
-  }
-
-  .intro-role {
-    color: var(--color-slate);
-    font-size: 0.95rem;
-    font-weight: 700;
-  }
-
-  .intro h1 {
-    margin-block: 0.85rem 1.4rem;
-    font-size: clamp(2.27rem, 6vw, 5.6rem);
-    font-weight: 800;
-    letter-spacing: -0.06em;
-    line-height: 1.025;
-  }
-
-  .intro h1 span {
-    display: block;
-    color: var(--color-primary);
-  }
-
-  .intro-summary {
-    max-width: 48ch;
-    color: var(--color-slate);
-    font-size: clamp(1rem, 1.5vw, 1.125rem);
-    line-height: 1.7;
-  }
-
-  .intro-action {
-    display: inline-flex;
-    align-items: center;
-    gap: 1rem;
-    min-height: 2.8rem;
-    margin-top: 1.65rem;
-    padding: 0.55rem 0.95rem;
-    background: var(--color-primary);
-    border-radius: 0.3rem;
-    color: white;
-    font-weight: 700;
-    font-size: 0.9rem;
-  }
-
-  .intro-action:hover {
-    background: var(--color-primary-deep);
-  }
-
-  .intro-portrait {
-    margin: 0 0.7rem 0 0;
-  }
-
-  .intro-portrait img {
-    display: block;
-    width: 100%;
-    height: auto;
-    aspect-ratio: 4 / 5;
-    object-fit: cover;
-    object-position: center 48%;
-    box-shadow: 0.7rem 0.7rem 0 var(--color-primary);
-  }
-
-  .intro-portrait figcaption {
-    margin-top: 1.3rem;
-    color: var(--color-slate);
-    font-size: 0.8rem;
-  }
-
-  .venture {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 2.1fr);
-    gap: 2rem;
-    padding: clamp(1.35rem, 4vw, 3rem);
-    border-left: 3px solid var(--color-primary);
-    background: #eef5ff;
-  }
-
-  .venture-identity h2 {
-    margin-top: 0.55rem;
-    font-size: clamp(1.6rem, 4vw, 2.15rem);
-    font-weight: 800;
-    line-height: 1.1;
-  }
-
-  .venture-identity p {
-    color: var(--color-slate);
-    font-size: 0.875rem;
-  }
-
-  .venture-identity p:first-of-type {
-    margin-top: 0.55rem;
-  }
-
-  .venture-copy > p:first-child {
-    max-width: 62ch;
-  }
-
-  .venture-stack {
-    margin-block: 0.75rem;
-    color: var(--color-slate);
-    font-size: 0.875rem;
-  }
-
-  .details-section {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 2.1fr);
-    gap: 1rem 2rem;
-    padding-top: 2rem;
-    border-top: 1px solid var(--color-line);
-  }
-
-  .skill-list > div {
-    display: grid;
-    grid-template-columns: minmax(7rem, 1fr) minmax(0, 3fr);
-    gap: 0.25rem 1rem;
-    padding-block: 0.8rem;
-    border-bottom: 1px solid var(--color-line);
-  }
-
-  .skill-list dt,
-  .education-list h3 {
-    font-weight: 750;
-  }
-
-  .skill-list dd,
-  .education-list p,
-  .certification-group ul {
-    color: var(--color-slate);
-  }
-
-  .education-list {
-    display: grid;
-    gap: 1.25rem;
-    list-style: none;
-  }
-
-  .education-period,
-  .certification-group {
-    font-size: 0.9rem;
-  }
-
-  .certifications {
-    margin-top: 1.5rem;
-    padding-block: 0.75rem;
-    border-block: 1px solid var(--color-line);
-  }
-
-  .certifications summary {
-    color: var(--color-primary-deep);
-    font-weight: 750;
-    cursor: pointer;
-  }
-
-  .certification-group {
-    margin-top: 1.25rem;
-  }
-
-  .certification-group h3 {
-    font-weight: 750;
-  }
-
-  .certification-group ul {
-    padding-left: 1.15rem;
-    list-style: disc;
-  }
-
-  .contact {
-    margin-top: clamp(3.5rem, 8vw, 6rem);
-    padding-block: clamp(2.5rem, 6vw, 4rem);
-    background: var(--color-primary-deep);
-    color: #fff;
-  }
-
-  .contact-inner {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    align-items: center;
-    gap: 1.5rem 2rem;
-  }
-
-  .contact p {
-    max-width: 38ch;
-    margin-top: 0.6rem;
-    color: #e8f1ff;
-  }
-
-  .contact-channels {
-    justify-self: end;
-  }
-
-  .contact-email {
-    font-size: clamp(1rem, 2.5vw, 1.4rem);
-    font-weight: 750;
-    overflow-wrap: anywhere;
-  }
-
-  .contact-socials {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem 1.2rem;
-    margin-top: 0.7rem;
-    list-style: none;
-  }
-
-  .contact a {
-    text-decoration: underline;
-    text-underline-offset: 0.23em;
-    text-decoration-color: #a6c5f6;
-  }
-
-  .contact a:hover {
-    text-decoration-color: currentColor;
-  }
-
-  .contact a:focus-visible {
-    outline-color: white;
-  }
-
-  @media (max-width: 900px) {
-    .intro {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 30%);
-      gap: 2rem;
-    }
-  }
-
-  @media (max-width: 640px) {
-    .intro,
-    .venture,
-    .details-section,
-    .contact-inner {
-      grid-template-columns: minmax(0, 1fr);
-    }
-
-    .intro h1 {
-      font-size: clamp(2.15rem, 10.4vw, 3.6rem);
-    }
-
-    .intro-portrait {
-      width: min(65%, 14.5rem);
-    }
-
-    .intro-portrait img {
-      aspect-ratio: 1;
-    }
-
-    .venture {
-      gap: 1.25rem;
-    }
-
-    .skill-list > div {
-      grid-template-columns: minmax(0, 1fr);
-    }
-
-    .contact-channels {
-      justify-self: start;
-    }
-  }
-</style>
